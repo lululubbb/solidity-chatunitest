@@ -1,0 +1,33 @@
+Using network 'test'.
+
+
+Compiling your contracts...
+===========================
+> Everything is up to date, there is nothing to compile.
+
+[0m[0m
+[0m  Contract: DosAuction[0m
+  [31m  1) should allow first bidder to place a bid[0m
+    > No events were emitted
+  [31m  2) should allow second bidder to outbid previous bidder[0m
+    > No events were emitted
+  [32m  ✔[0m[90m should fail if bid is not higher than current bid[0m[31m (518ms)[0m
+
+
+[92m [0m[32m 1 passing[0m[90m (1s)[0m
+[31m  2 failing[0m
+
+[0m  1) Contract: DosAuction
+       should allow first bidder to place a bid:
+[0m[31m     TypeError: auction.currentBid is not a function[0m[90m
+      at Context.<anonymous> (/home/chenlu/ChatUniTest_Solidity2/results_Solidity/Auction/scope_test_20260210153652_/1_Auction_DosAuction_bid_raw/6/temp/DosAuction_1_6_test.js:18:38)
+      at processTicksAndRejections (node:internal/process/task_queues:95:5)
+[0m
+[0m  2) Contract: DosAuction
+       should allow second bidder to outbid previous bidder:
+[0m[31m     TypeError: auction.currentBid is not a function[0m[90m
+      at Context.<anonymous> (/home/chenlu/ChatUniTest_Solidity2/results_Solidity/Auction/scope_test_20260210153652_/1_Auction_DosAuction_bid_raw/6/temp/DosAuction_1_6_test.js:35:38)
+      at processTicksAndRejections (node:internal/process/task_queues:95:5)
+[0m
+
+

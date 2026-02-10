@@ -1,0 +1,17 @@
+{
+  "name": "auction-project",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Temporary package.json to run Hardhat tests",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.0",
+    "@nomicfoundation/hardhat-ethers": "^4.0.4",
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "chai": "^6.2.2",
+    "ethers": "^6.16.0"
+  },
+  "dependencies": {
+    "solidity-coverage": "^0.7.21",
+    "truffle": "^5.11.5"
+  }
+}

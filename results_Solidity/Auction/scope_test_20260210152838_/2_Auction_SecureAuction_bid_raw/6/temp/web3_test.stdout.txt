@@ -1,0 +1,33 @@
+Using network 'test'.
+
+
+Compiling your contracts...
+===========================
+> Everything is up to date, there is nothing to compile.
+
+[0m[0m
+[0m  Contract: SecureAuction[0m
+  [32m  ✔[0m[90m should allow the first bid and set the current frontrunner[0m[31m (104ms)[0m
+  [32m  ✔[0m[90m should refund the previous frontrunner when a higher bid is made[0m[31m (180ms)[0m
+  [32m  ✔[0m[90m should reject bids that are not higher than the current bid[0m[31m (478ms)[0m
+  [31m  1) should allow withdrawal of refunds[0m
+    > No events were emitted
+
+
+[92m [0m[32m 3 passing[0m[90m (1s)[0m
+[31m  1 failing[0m
+
+[0m  1) Contract: SecureAuction
+       should allow withdrawal of refunds:
+
+      [31mAlice should receive her refund of 100 wei[0m
+      [32m+ expected[0m [31m- actual[0m
+
+      [31m--78219113640540[0m
+      [32m+100[0m
+      [0m[90m
+      at Context.<anonymous> (/home/chenlu/ChatUniTest_Solidity2/results_Solidity/Auction/scope_test_20260210152838_/2_Auction_SecureAuction_bid_raw/6/temp/SecureAuction_2_6_test.js:71:12)
+      at processTicksAndRejections (node:internal/process/task_queues:95:5)
+[0m
+
+

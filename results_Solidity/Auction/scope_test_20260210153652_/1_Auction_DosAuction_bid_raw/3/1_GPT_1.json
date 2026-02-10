@@ -1,0 +1,17 @@
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst DosAuction = artifacts.require(\"DosAuction\");\n\ncontract(\"DosAuction\", (accounts) => {\n  let dosAuction;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy the contract before each test\n    dosAuction = await DosAuction.new();\n  });\n\n  it(\"should allow the first bid with a valid amount\", async () => {\n    // First bid should succeed\n    const initialBid = web3.utils.toWei(\"1\", \"ether\");\n    await dosAuction.bid({ from: bidder1, value: initialBid });\n    \n    // Check that currentBid and currentFrontrunner are updated\n    const currentBid = await dosAuction.currentBid();\n    const currentFrontrunner = await dosAuction.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), initialBid);\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it(\"should allow a higher bid from a different account\", async () => {\n    // First bid\n    await dosAuction.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Second bid with higher amount\n    const higherBid = web3.utils.toWei(\"2\", \"ether\");\n    await dosAuction.bid({ from: bidder2, value: higherBid });\n    \n    // Check that currentBid and currentFrontrunner are updated\n    const currentBid = await dosAuction.currentBid();\n    const currentFrontrunner = await dosAuction.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), higherBid);\n    assert.equal(currentFrontrunner, bidder2);\n  });\n\n  it(\"should fail if bid amount is not greater than current bid\", async () => {\n    // First bid\n    await dosAuction.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Try to bid with same amount - should fail\n    try {\n      await dosAuction.bid({ from: bidder2, value: web3.utils.toWei(\"1\", \"ether\") });\n      assert.fail(\"Bid should have failed\");\n    } catch (error) {\n      assert.include(error.message, \"revert\");\n    }\n  });\n\n  it(\"should refund previous frontrunner when a new bid is placed\", async () => {\n    // First bid\n    await dosAuction.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Get initial balance of bidder1\n    const initialBalance = await web3.eth.getBalance(bidder1);\n    \n    // Second bid with higher amount\n    const higherBid = web3.utils.toWei(\"2\", \"ether\");\n    await dosAuction.bid({ from: bidder2, value: higherBid });\n    \n    // Get final balance of bidder1 (should be higher due to refund)\n    const finalBalance = await web3.eth.getBalance(bidder1);\n    \n    // Check that bidder1 received the refund (1 ether)\n    const balanceDiff = web3.utils.toBN(finalBalance).sub(web3.utils.toBN(initialBalance));\n    assert.isTrue(balanceDiff.gt(web3.utils.toBN(web3.utils.toWei(\"0.99\", \"ether\"))));\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 369,
+    "completion_tokens": 686,
+    "total_tokens": 1055,
+    "llm_elapsed_time_seconds": 9.97
+  }
+}

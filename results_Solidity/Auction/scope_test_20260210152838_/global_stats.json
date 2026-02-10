@@ -1,0 +1,236 @@
+{
+  "time_stats": {
+    "global_start_time": 1770708518.348629,
+    "global_end_time": 1770708767.9211545,
+    "global_total_elapsed_time_seconds": 249.57,
+    "total_tasks": 18,
+    "completed_tasks": 18,
+    "avg_task_time_seconds": 13.87
+  },
+  "token_stats": {
+    "total_prompt_tokens": 6474,
+    "total_completion_tokens": 10372,
+    "total_tokens": 16846,
+    "task_token_stats": [
+      {
+        "total_prompt_tokens": 381,
+        "total_completion_tokens": 598,
+        "total_tokens": 979,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 381,
+            "completion_tokens": 598,
+            "total_tokens": 979
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 381,
+        "total_completion_tokens": 565,
+        "total_tokens": 946,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 381,
+            "completion_tokens": 565,
+            "total_tokens": 946
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 381,
+        "total_completion_tokens": 566,
+        "total_tokens": 947,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 381,
+            "completion_tokens": 566,
+            "total_tokens": 947
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 381,
+        "total_completion_tokens": 533,
+        "total_tokens": 914,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 381,
+            "completion_tokens": 533,
+            "total_tokens": 914
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 381,
+        "total_completion_tokens": 819,
+        "total_tokens": 1200,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 381,
+            "completion_tokens": 819,
+            "total_tokens": 1200
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 381,
+        "total_completion_tokens": 712,
+        "total_tokens": 1093,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 381,
+            "completion_tokens": 712,
+            "total_tokens": 1093
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 329,
+        "total_completion_tokens": 370,
+        "total_tokens": 699,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 329,
+            "completion_tokens": 370,
+            "total_tokens": 699
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 329,
+        "total_completion_tokens": 395,
+        "total_tokens": 724,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 329,
+            "completion_tokens": 395,
+            "total_tokens": 724
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 329,
+        "total_completion_tokens": 536,
+        "total_tokens": 865,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 329,
+            "completion_tokens": 536,
+            "total_tokens": 865
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 329,
+        "total_completion_tokens": 445,
+        "total_tokens": 774,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 329,
+            "completion_tokens": 445,
+            "total_tokens": 774
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 329,
+        "total_completion_tokens": 517,
+        "total_tokens": 846,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 329,
+            "completion_tokens": 517,
+            "total_tokens": 846
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 329,
+        "total_completion_tokens": 589,
+        "total_tokens": 918,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 329,
+            "completion_tokens": 589,
+            "total_tokens": 918
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 369,
+        "total_completion_tokens": 492,
+        "total_tokens": 861,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 369,
+            "completion_tokens": 492,
+            "total_tokens": 861
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 369,
+        "total_completion_tokens": 780,
+        "total_tokens": 1149,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 369,
+            "completion_tokens": 780,
+            "total_tokens": 1149
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 369,
+        "total_completion_tokens": 779,
+        "total_tokens": 1148,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 369,
+            "completion_tokens": 779,
+            "total_tokens": 1148
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 369,
+        "total_completion_tokens": 660,
+        "total_tokens": 1029,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 369,
+            "completion_tokens": 660,
+            "total_tokens": 1029
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 369,
+        "total_completion_tokens": 515,
+        "total_tokens": 884,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 369,
+            "completion_tokens": 515,
+            "total_tokens": 884
+          }
+        }
+      },
+      {
+        "total_prompt_tokens": 369,
+        "total_completion_tokens": 501,
+        "total_tokens": 870,
+        "rounds_token_stats": {
+          "round_1": {
+            "prompt_tokens": 369,
+            "completion_tokens": 501,
+            "total_tokens": 870
+          }
+        }
+      }
+    ]
+  },
+  "avg_tokens_per_task": 935.89,
+  "avg_prompt_tokens_per_task": 359.67,
+  "avg_completion_tokens_per_task": 576.22
+}

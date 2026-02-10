@@ -1,0 +1,24 @@
+The focal method is `{{ focal_method }}` in the focal class `{{ class_name }}`, and their information is
+```{{ full_fm }}```.
+
+{% for key, value in c_deps.items() %}
+The brief information of dependent class `{{ key }}` is
+```{{ value }}```.
+{% endfor %}
+{% for key, value in m_deps.items() %}
+The brief information of dependent class `{{ key }}` is
+```{{ value }}```.
+{% endfor %}
+
+You are given a Solidity contract and a focal function which depends on other contracts or state variables. Write a runnable JavaScript/Truffle (Mocha/Chai) test that deploys all necessary contracts, initializes state appropriately, calls the focal function, and asserts outcomes.
+
+Full context above.
+
+Requirements:
+- Output only the test code inside a ```javascript code block.
+- Use Truffle (`artifacts.require`) and Mocha/Chai patterns. Use Truffle accounts (passed into `contract()` callback) or `web3`/`accounts` to set `from` values when needed.
+- Deploy required dependency contracts and wire them.
+- Include comments explaining initialization and checks.
+- Keep tests minimal and deterministic.
+
+Return only code inside triple backticks.

@@ -1,0 +1,17 @@
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let secureAuction;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy the contract before each test\n    secureAuction = await SecureAuction.new();\n  });\n\n  it(\"should allow a user to withdraw their refund\", async () => {\n    // First, we need to set up a refund for the bidder\n    // Since we don't have the bid function implemented, \n    // we'll directly manipulate the refunds mapping for testing\n    await secureAuction.refunds(bidder1, { value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Get initial balance\n    const initialBalance = await web3.eth.getBalance(bidder1);\n    \n    // Call withdraw function\n    await secureAuction.withdraw({ from: bidder1 });\n    \n    // Check that the refund was sent and balance increased\n    const finalBalance = await web3.eth.getBalance(bidder1);\n    const balanceDifference = web3.utils.toBN(finalBalance).sub(web3.utils.toBN(initialBalance));\n    \n    // The balance should have increased by 1 ether\n    assert.isTrue(balanceDifference.gt(web3.utils.toBN(web3.utils.toWei(\"0.9\", \"ether\"))));\n  });\n\n  it(\"should set refund to zero after withdrawal\", async () => {\n    // Set a refund amount\n    await secureAuction.refunds(bidder2, { value: web3.utils.toWei(\"0.5\", \"ether\") });\n    \n    // Withdraw the refund\n    await secureAuction.withdraw({ from: bidder2 });\n    \n    // Check that the refund is now zero\n    const remainingRefund = await secureAuction.refunds(bidder2);\n    assert.equal(remainingRefund.toString(), \"0\");\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 329,
+    "completion_tokens": 410,
+    "total_tokens": 739,
+    "llm_elapsed_time_seconds": 6.12
+  }
+}

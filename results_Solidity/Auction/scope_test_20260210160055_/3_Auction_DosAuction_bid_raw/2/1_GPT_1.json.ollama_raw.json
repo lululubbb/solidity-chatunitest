@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-47",
+  "object": "chat.completion",
+  "created": 1770710964,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst DosAuction = artifacts.require('DosAuction');\n\ncontract('DosAuction', (accounts) => {\n  let auction;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    auction = await DosAuction.new();\n  });\n\n  it('should allow first bid with sufficient value', async () => {\n    // First bid should succeed with any value > 0\n    await auction.bid({ from: bidder1, value: web3.utils.toWei('0.1', 'ether') });\n    \n    const currentBid = await auction.currentBid();\n    const currentFrontrunner = await auction.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), web3.utils.toWei('0.1', 'ether'));\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it('should fail if bid value is not greater than current bid', async () => {\n    // First bid\n    await auction.bid({ from: bidder1, value: web3.utils.toWei('0.1', 'ether') });\n    \n    // Second bid with insufficient value should fail\n    try {\n      await auction.bid({ from: bidder2, value: web3.utils.toWei('0.05', 'ether') });\n      assert.fail('Transaction should have failed');\n    } catch (error) {\n      assert.include(error.message, 'revert');\n    }\n  });\n\n  it('should refund previous frontrunner on successful bid', async () => {\n    // First bid\n    await auction.bid({ from: bidder1, value: web3.utils.toWei('0.1', 'ether') });\n    \n    // Second bid should trigger refund to bidder1\n    const initialBalance = await web3.eth.getBalance(bidder1);\n    await auction.bid({ from: bidder2, value: web3.utils.toWei('0.2', 'ether') });\n    const finalBalance = await web3.eth.getBalance(bidder1);\n    \n    // bidder1 should have received refund of 0.1 ether\n    const expectedBalance = web3.utils.toBN(initialBalance).add(web3.utils.toBN(web3.utils.toWei('0.1', 'ether')));\n    assert.equal(finalBalance.toString(), expectedBalance.toString());\n  });\n\n  it('should fail to refund if previous frontrunner cannot receive funds', async () => {\n    // First bid\n    await auction.bid({ from: bidder1, value: web3.utils.toWei('0.1', 'ether') });\n    \n    // bidder2 tries to bid with a value that will cause refund to fail\n    // This test assumes bidder1's fallback function reverts\n    try {\n      await auction.bid({ from: bidder2, value: web3.utils.toWei('0.2', 'ether') });\n      assert.fail('Transaction should have failed due to refund failure');\n    } catch (error) {\n      assert.include(error.message, 'revert');\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 476,
+    "completion_tokens": 625,
+    "total_tokens": 1101
+  }
+}

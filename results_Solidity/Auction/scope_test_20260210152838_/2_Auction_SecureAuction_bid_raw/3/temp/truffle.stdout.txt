@@ -1,0 +1,16 @@
+Using network 'test'.
+
+
+Compiling your contracts...
+===========================
+> Everything is up to date, there is nothing to compile.
+
+[0m[0m
+[0m  Contract: SecureAuction[0m
+  [32m  ✔[0m[90m should allow first bid with valid amount[0m[31m (109ms)[0m
+  [32m  ✔[0m[90m should allow second bid with higher amount[0m[31m (169ms)[0m
+  [32m  ✔[0m[90m should reject bid with lower amount[0m[31m (454ms)[0m
+
+
+[92m [0m[32m 3 passing[0m[90m (1s)[0m
+

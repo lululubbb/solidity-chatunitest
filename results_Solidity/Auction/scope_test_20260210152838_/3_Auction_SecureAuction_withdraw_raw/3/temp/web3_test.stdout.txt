@@ -1,0 +1,15 @@
+Using network 'test'.
+
+
+Compiling your contracts...
+===========================
+> Everything is up to date, there is nothing to compile.
+
+[0m[0m
+[0m  Contract: SecureAuction[0m
+  [32m  ✔[0m[90m should allow a user to withdraw their refund[0m[31m (96ms)[0m
+  [32m  ✔[0m[90m should reset refund balance to zero after withdrawal[0m[33m (68ms)[0m
+
+
+[92m [0m[32m 2 passing[0m[90m (445ms)[0m
+

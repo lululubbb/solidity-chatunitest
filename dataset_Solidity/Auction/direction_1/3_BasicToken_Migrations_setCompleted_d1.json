@@ -1,0 +1,1 @@
+{"focal_method": "setCompleted", "class_name": "Migrations", "information": "contract Migrations{\nfunction setCompleted(uint completed) public restricted { last_completed_migration = completed; }\n\n}"}

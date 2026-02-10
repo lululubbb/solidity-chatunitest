@@ -1,0 +1,18 @@
+{
+  "has_code": true,
+  "source_code": "const DosAuction = artifacts.require(\"DosAuction\");\n\ncontract(\"DosAuction\", (accounts) => {\n  let auctionInstance;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy the contract before each test\n    auctionInstance = await DosAuction.new();\n  });\n\n  it(\"should allow first bid with sufficient value\", async () => {\n    // First bid should succeed\n    const bidValue = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: bidValue });\n\n    // Check that currentBid and currentFrontrunner are set correctly\n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n\n    assert.equal(currentBid.toString(), bidValue);\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it(\"should fail if bid value is not greater than current bid\", async () => {\n    // First bid\n    const firstBid = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: firstBid });\n\n    // Try to bid with same amount - should fail\n    try {\n      await auctionInstance.bid({ from: bidder2, value: firstBid });\n      assert.fail(\"Expected revert not occurred\");\n    } catch (error) {\n      assert.include(error.message, \"revert\");\n    }\n  });\n\n  it(\"should refund previous bidder when new higher bid is made\", async () => {\n    // First bid\n    const firstBid = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: firstBid });\n\n    // Second bid with higher amount\n    const secondBid = web3.utils.toWei(\"2\", \"ether\");\n    await auctionInstance.bid({ from: bidder2, value: secondBid });\n\n    // Check that currentBid and currentFrontrunner are updated\n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n\n    assert.equal(currentBid.toString(), secondBid);\n    assert.equal(currentFrontrunner, bidder2);\n  });\n});",
+  "has_syntactic_error": false,
+  "test_success": false,
+  "test_stdout": "Could not find suitable configuration file.\nTruffle v5.11.5 (core: 5.11.5)\nNode v20.20.0\n",
+  "test_stderr": "",
+  "compile_error": false,
+  "run_logs": {
+    "runner_stdout": "Could not find suitable configuration file.\nTruffle v5.11.5 (core: 5.11.5)\nNode v20.20.0\n",
+    "runner_stderr": "",
+    "sol_run_log": "{\n  \"test_success\": false,\n  \"test_stdout\": \"Could not find suitable configuration file.\\nTruffle v5.11.5 (core: 5.11.5)\\nNode v20.20.0\\n\",\n  \"test_stderr\": \"\",\n  \"compile_error\": false\n}"
+  },
+  "prompt_tokens": 463,
+  "completion_tokens": 499,
+  "total_tokens": 962,
+  "llm_elapsed_time_seconds": 16.43
+}

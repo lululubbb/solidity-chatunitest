@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-208",
+  "object": "chat.completion",
+  "created": 1770709066,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let auctionInstance;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    auctionInstance = await SecureAuction.new();\n  });\n\n  it(\"should allow the first bid and set currentBid and currentFrontrunner\", async () => {\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    \n    // First bid should succeed\n    await auctionInstance.bid({ from: bidder1, value: bidAmount });\n    \n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), bidAmount);\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it(\"should allow a higher bid and refund the previous frontrunner\", async () => {\n    const initialBid = web3.utils.toWei(\"1\", \"ether\");\n    const higherBid = web3.utils.toWei(\"2\", \"ether\");\n    \n    // First bid\n    await auctionInstance.bid({ from: bidder1, value: initialBid });\n    \n    // Second bid should refund previous bidder\n    await auctionInstance.bid({ from: bidder2, value: higherBid });\n    \n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n    const refund = await auctionInstance.refunds(bidder1);\n    \n    assert.equal(currentBid.toString(), higherBid);\n    assert.equal(currentFrontrunner, bidder2);\n    assert.equal(refund.toString(), initialBid);\n  });\n\n  it(\"should fail if bid is not higher than current bid\", async () => {\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    \n    // First bid\n    await auctionInstance.bid({ from: bidder1, value: bidAmount });\n    \n    // Try to bid lower amount - should fail\n    try {\n      await auctionInstance.bid({ from: bidder2, value: bidAmount });\n      assert.fail(\"Bid should have failed\");\n    } catch (error) {\n      assert.include(error.message, \"revert\");\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 394,
+    "completion_tokens": 478,
+    "total_tokens": 872
+  }
+}

@@ -1,0 +1,5 @@
+
+Error: No plugins detected in the configuration file.
+
+Truffle v5.11.5 (core: 5.11.5)
+Node v20.20.0

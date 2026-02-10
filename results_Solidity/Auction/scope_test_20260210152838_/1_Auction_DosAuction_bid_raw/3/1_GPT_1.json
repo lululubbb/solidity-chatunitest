@@ -1,0 +1,17 @@
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst DosAuction = artifacts.require(\"DosAuction\");\n\ncontract(\"DosAuction\", (accounts) => {\n  let dosAuction;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy the contract before each test\n    dosAuction = await DosAuction.new();\n  });\n\n  it(\"should allow the first bidder to place a bid\", async () => {\n    // The first bid should succeed since currentBid is 0 by default\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await dosAuction.bid({ from: bidder1, value: bidAmount });\n    \n    // Check that the bid was recorded correctly\n    const currentBid = await dosAuction.currentBid();\n    const currentFrontrunner = await dosAuction.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), bidAmount);\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it(\"should allow a higher bid to replace the current frontrunner\", async () => {\n    // First bidder places a bid\n    const firstBidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await dosAuction.bid({ from: bidder1, value: firstBidAmount });\n    \n    // Second bidder places a higher bid\n    const secondBidAmount = web3.utils.toWei(\"2\", \"ether\");\n    await dosAuction.bid({ from: bidder2, value: secondBidAmount });\n    \n    // Check that the second bidder is now the frontrunner\n    const currentBid = await dosAuction.currentBid();\n    const currentFrontrunner = await dosAuction.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), secondBidAmount);\n    assert.equal(currentFrontrunner, bidder2);\n  });\n\n  it(\"should fail if the bid is not higher than the current bid\", async () => {\n    // First bidder places a bid\n    const firstBidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await dosAuction.bid({ from: bidder1, value: firstBidAmount });\n    \n    // Second bidder tries to place a lower bid\n    const secondBidAmount = web3.utils.toWei(\"0.5\", \"ether\");\n    \n    try {\n      await dosAuction.bid({ from: bidder2, value: secondBidAmount });\n      assert.fail(\"Should have thrown an error\");\n    } catch (error) {\n      // Expect the transaction to fail due to require statement\n      assert.include(error.message, \"revert\");\n    }\n  });\n\n  it(\"should refund the previous frontrunner when a new bid is placed\", async () => {\n    // First bidder places a bid\n    const firstBidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await dosAuction.bid({ from: bidder1, value: firstBidAmount });\n    \n    // Get initial balance of first bidder\n    const initialBalance = await web3.eth.getBalance(bidder1);\n    \n    // Second bidder places a higher bid\n    const secondBidAmount = web3.utils.toWei(\"2\", \"ether\");\n    await dosAuction.bid({ from: bidder2, value: secondBidAmount });\n    \n    // Get final balance of first bidder (should be higher due to refund)\n    const finalBalance = await web3.eth.getBalance(bidder1);\n    \n    // The balance should have increased by the amount of the previous bid\n    const balanceDiff = web3.utils.toBN(finalBalance).sub(web3.utils.toBN(initialBalance));\n    assert.isTrue(balanceDiff.gte(web3.utils.toBN(firstBidAmount)));\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 369,
+    "completion_tokens": 779,
+    "total_tokens": 1148,
+    "llm_elapsed_time_seconds": 10.83
+  }
+}

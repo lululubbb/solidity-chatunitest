@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-45",
+  "object": "chat.completion",
+  "created": 1770710884,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let auction;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    auction = await SecureAuction.new();\n  });\n\n  it(\"should allow first bid with valid amount\", async () => {\n    const initialBid = web3.utils.toWei(\"1\", \"ether\");\n    \n    // First bid should succeed\n    await auction.bid({ from: bidder1, value: initialBid });\n    \n    // Check that currentBid and currentFrontrunner are set correctly\n    const currentBid = await auction.currentBid();\n    const currentFrontrunner = await auction.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), initialBid);\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it(\"should allow higher bid from different bidder\", async () => {\n    const firstBid = web3.utils.toWei(\"1\", \"ether\");\n    const secondBid = web3.utils.toWei(\"2\", \"ether\");\n    \n    // First bid\n    await auction.bid({ from: bidder1, value: firstBid });\n    \n    // Second bid should succeed and refund previous bidder\n    await auction.bid({ from: bidder2, value: secondBid });\n    \n    // Check that currentBid and currentFrontrunner are updated\n    const currentBid = await auction.currentBid();\n    const currentFrontrunner = await auction.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), secondBid);\n    assert.equal(currentFrontrunner, bidder2);\n    \n    // Check that refund was recorded for previous bidder\n    const refund = await auction.refunds(bidder1);\n    assert.equal(refund.toString(), firstBid);\n  });\n\n  it(\"should reject bid with lower amount\", async () => {\n    const firstBid = web3.utils.toWei(\"2\", \"ether\");\n    const lowerBid = web3.utils.toWei(\"1\", \"ether\");\n    \n    // First bid\n    await auction.bid({ from: bidder1, value: firstBid });\n    \n    // Second bid with lower amount should fail\n    try {\n      await auction.bid({ from: bidder2, value: lowerBid });\n      assert.fail(\"Bid with lower amount should have been rejected\");\n    } catch (error) {\n      assert.include(error.message, \"revert\");\n    }\n  });\n\n  it(\"should allow withdrawal of refund\", async () => {\n    const firstBid = web3.utils.toWei(\"1\", \"ether\");\n    const secondBid = web3.utils.toWei(\"2\", \"ether\");\n    \n    // First bid\n    await auction.bid({ from: bidder1, value: firstBid });\n    \n    // Second bid to trigger refund\n    await auction.bid({ from: bidder2, value: secondBid });\n    \n    // Withdraw refund\n    const initialBalance = await web3.eth.getBalance(bidder1);\n    await auction.withdraw({ from: bidder1 });\n    const finalBalance = await web3.eth.getBalance(bidder1);\n    \n    // Check that refund was received\n    const balanceDiff = web3.utils.toBN(finalBalance).sub(web3.utils.toBN(initialBalance));\n    assert.isTrue(balanceDiff.gt(web3.utils.toBN(\"0\")));\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 410,
+    "completion_tokens": 699,
+    "total_tokens": 1109
+  }
+}

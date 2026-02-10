@@ -1,0 +1,29 @@
+Using network 'test'.
+
+
+Compiling your contracts...
+===========================
+> Everything is up to date, there is nothing to compile.
+/home/chenlu/ChatUniTest_Solidity2/results_Solidity/Auction/scope_test_20260210153652_/1_Auction_DosAuction_bid_raw/1/temp/DosAuction_1_1_test.js:25
+  it("should allow a higher bid from a different bidder", async () {
+                                                                 ^
+
+SyntaxError: missing ) after argument list
+    at wrapSafe (node:internal/modules/cjs/loader:1464:18)
+    at Module._compile (node:internal/modules/cjs/loader:1495:20)
+    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+    at Module.load (node:internal/modules/cjs/loader:1266:32)
+    at Function.Module._load (node:internal/modules/cjs/loader:1091:12)
+    at Module.require (node:internal/modules/cjs/loader:1289:19)
+    at require (node:internal/modules/helpers:182:18)
+    at /home/chenlu/ChatUniTest_Solidity2/SolAR/Auction/node_modules/mocha/lib/mocha.js:414:36
+    at Array.forEach (<anonymous>)
+    at Mocha.loadFiles (/home/chenlu/ChatUniTest_Solidity2/SolAR/Auction/node_modules/mocha/lib/mocha.js:411:14)
+    at Mocha.run (/home/chenlu/ChatUniTest_Solidity2/SolAR/Auction/node_modules/mocha/lib/mocha.js:969:10)
+    at /home/chenlu/ChatUniTest_Solidity2/SolAR/Auction/node_modules/truffle/build/webpack:/packages/test/dist/src/Test.js:182:1
+    at new Promise (<anonymous>)
+    at Object.<anonymous> (/home/chenlu/ChatUniTest_Solidity2/SolAR/Auction/node_modules/truffle/build/webpack:/packages/test/dist/src/Test.js:181:1)
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/chenlu/ChatUniTest_Solidity2/SolAR/Auction/node_modules/truffle/build/webpack:/packages/test/dist/src/Test.js:28:43)
+Truffle v5.11.5 (core: 5.11.5)
+Node v20.20.0

@@ -1,0 +1,6 @@
+{
+  "parse": "success",
+  "export": "success",
+  "generate": "success",
+  "copy_tests": "success"
+}

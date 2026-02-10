@@ -1,0 +1,17 @@
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "```java\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.BeforeEach;\nimport org.mockito.Mock;\nimport org.mockito.MockitoAnnotations;\nimport java.math.BigInteger;\nimport static org.mockito.Mockito.*;\nimport static org.junit.jupiter.api.Assertions.*;\n\npublic class SecureAuctionTest {\n\n    @Mock\n    private SecureAuction auctionInstance;\n\n    @BeforeEach\n    void setUp() {\n        MockitoAnnotations.openMocks(this);\n    }\n\n    @Test\n    void shouldAllowFirstBidWithValidAmount() throws Exception {\n        // Mock the contract instance\n        when(auctionInstance.currentBid()).thenReturn(BigInteger.ZERO);\n        when(auctionInstance.currentFrontrunner()).thenReturn(\"0x0000000000000000000000000000000"
+      },
+      "finish_reason": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 789,
+    "completion_tokens": 180,
+    "total_tokens": 969,
+    "llm_elapsed_time_seconds": 5.6
+  }
+}

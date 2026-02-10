@@ -1,0 +1,17 @@
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let auction;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    auction = await SecureAuction.new();\n  });\n\n  it(\"should allow first bid with valid amount\", async () => {\n    // Test that the first bid succeeds when currentBid is 0\n    await auction.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Check that currentFrontrunner is set correctly\n    const frontrunner = await auction.currentFrontrunner();\n    assert.equal(frontrunner, bidder1);\n    \n    // Check that currentBid is set correctly\n    const bidAmount = await auction.currentBid();\n    assert.equal(bidAmount.toString(), web3.utils.toWei(\"1\", \"ether\"));\n  });\n\n  it(\"should allow higher bid and refund previous bidder\", async () => {\n    // First bid\n    await auction.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Second bid with higher amount\n    await auction.bid({ from: bidder2, value: web3.utils.toWei(\"2\", \"ether\") });\n    \n    // Check that currentFrontrunner is updated\n    const frontrunner = await auction.currentFrontrunner();\n    assert.equal(frontrunner, bidder2);\n    \n    // Check that previous bidder's refund is recorded\n    const refund = await auction.refunds(bidder1);\n    assert.equal(refund.toString(), web3.utils.toWei(\"1\", \"ether\"));\n  });\n\n  it(\"should reject bid with lower amount\", async () => {\n    // First bid\n    await auction.bid({ from: bidder1, value: web3.utils.toWei(\"2\", \"ether\") });\n    \n    // Try to bid lower amount - should fail\n    try {\n      await auction.bid({ from: bidder2, value: web3.utils.toWei(\"1\", \"ether\") });\n      assert.fail(\"Bid with lower amount should have been rejected\");\n    } catch (error) {\n      // Expected to fail\n      assert.include(error.message, \"revert\");\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 381,
+    "completion_tokens": 478,
+    "total_tokens": 859,
+    "llm_elapsed_time_seconds": 7.25
+  }
+}

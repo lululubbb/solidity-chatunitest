@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-839",
+  "object": "chat.completion",
+  "created": 1770710158,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```java\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.BeforeEach;\nimport org.mockito.Mockito;\nimport static org.mockito.Mockito.*;\nimport static org.junit.jupiter.api.Assertions.*;\n\nimport java.math.BigInteger;\nimport java.lang.reflect.Method;\n\npublic class SecureAuctionTest {\n    \n    private SecureAuction auctionInstance;\n    private static final String OWNER = \"0x1234567890123456789012345678901234567890\";\n    private static final String BIDDER1 = \"0x1111111111111111111111111111111"
+      },
+      "finish_reason": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

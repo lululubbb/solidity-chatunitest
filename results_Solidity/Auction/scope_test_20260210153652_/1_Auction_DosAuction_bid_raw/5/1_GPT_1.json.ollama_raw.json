@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-438",
+  "object": "chat.completion",
+  "created": 1770709237,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst DosAuction = artifacts.require(\"DosAuction\");\n\ncontract(\"DosAuction\", (accounts) => {\n  let auctionInstance;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy a new instance of DosAuction before each test\n    auctionInstance = await DosAuction.new();\n  });\n\n  it(\"should allow the first bid with a valid amount\", async () => {\n    // The first bid should succeed since there's no current bid\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: bidAmount });\n\n    // Verify that the bidder1 is now the frontrunner and has the bid amount\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n    const currentBid = await auctionInstance.currentBid();\n\n    assert.equal(currentFrontrunner, bidder1, \"bidder1 should be the current frontrunner\");\n    assert.equal(currentBid.toString(), bidAmount, \"currentBid should match the bid amount\");\n  });\n\n  it(\"should allow a higher bid from a different bidder\", async () => {\n    // First bidder makes a bid\n    const firstBidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: firstBidAmount });\n\n    // Second bidder makes a higher bid\n    const secondBidAmount = web3.utils.toWei(\"2\", \"ether\");\n    await auctionInstance.bid({ from: bidder2, value: secondBidAmount });\n\n    // Verify that bidder2 is now the frontrunner and has the higher bid amount\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n    const currentBid = await auctionInstance.currentBid();\n\n    assert.equal(currentFrontrunner, bidder2, \"bidder2 should be the current frontrunner\");\n    assert.equal(currentBid.toString(), secondBidAmount, \"currentBid should match the second bid amount\");\n  });\n\n  it(\"should fail if the bid is not higher than the current bid\", async () => {\n    // First bidder makes a bid\n    const firstBidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: firstBidAmount });\n\n    // Second bidder tries to bid the same amount (should fail)\n    try {\n      await auctionInstance.bid({ from: bidder2, value: firstBidAmount });\n      assert.fail(\"Bid should have failed because it's not higher than current bid\");\n    } catch (error) {\n      // Expected to fail due to require statement\n      assert.ok(error.message.includes(\"revert\"), \"Should have reverted due to insufficient bid\");\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 382,
+    "completion_tokens": 584,
+    "total_tokens": 966
+  }
+}

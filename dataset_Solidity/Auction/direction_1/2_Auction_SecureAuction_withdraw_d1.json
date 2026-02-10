@@ -1,0 +1,1 @@
+{"focal_method": "withdraw", "class_name": "SecureAuction", "information": "contract SecureAuction{\nfunction withdraw() external {\n    //Do all state manipulation before external call to\n    //avoid reentrancy attack\n    uint refund = refunds[msg.sender];\n    refunds[msg.sender] = 0;\n\n    msg.sender.send(refund);\n  }\nexternal  bid()\n}"}

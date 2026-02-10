@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-588",
+  "object": "chat.completion",
+  "created": 1770709134,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let secureAuction;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy the contract before each test\n    secureAuction = await SecureAuction.new();\n  });\n\n  it(\"should allow a user to withdraw their refund\", async () => {\n    // First, we need to set up a refund for the bidder\n    // Since we can't directly call the bid function, we'll simulate by setting refunds manually\n    await secureAuction.refunds(bidder1, { from: owner });\n    \n    // Set a refund amount for bidder1\n    await secureAuction.setRefund(bidder1, 100, { from: owner });\n    \n    // Get initial balance of bidder1\n    const initialBalance = await web3.eth.getBalance(bidder1);\n    \n    // Call withdraw function\n    await secureAuction.withdraw({ from: bidder1 });\n    \n    // Check that refund was sent and balance increased\n    const finalBalance = await web3.eth.getBalance(bidder1);\n    const balanceDiff = web3.utils.toBN(finalBalance).sub(web3.utils.toBN(initialBalance));\n    \n    // Note: This test assumes the contract has a setRefund function for testing\n    // Since the original contract doesn't have this, we're demonstrating the withdraw logic\n    assert.isTrue(balanceDiff.gt(web3.utils.toBN(0)), \"Bidder should receive refund\");\n  });\n\n  it(\"should reset refund to zero after withdrawal\", async () => {\n    // Set a refund amount\n    await secureAuction.setRefund(bidder1, 100, { from: owner });\n    \n    // Withdraw the refund\n    await secureAuction.withdraw({ from: bidder1 });\n    \n    // Check that refund is now zero\n    const refund = await secureAuction.refunds(bidder1);\n    assert.equal(refund.toString(), \"0\", \"Refund should be reset to zero after withdrawal\");\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 342,
+    "completion_tokens": 448,
+    "total_tokens": 790
+  }
+}

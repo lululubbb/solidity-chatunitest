@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "@openzeppelin/test-helpers": "^0.5.16",
+    "chai": "^4.3.10",
+    "chai-as-promised": "^7.1.1",
+    "ganache-cli": "^6.12.2",
+    "solidity-coverage": "^0.7.22",
+    "truffle": "^5.11.5"
+  }
+}

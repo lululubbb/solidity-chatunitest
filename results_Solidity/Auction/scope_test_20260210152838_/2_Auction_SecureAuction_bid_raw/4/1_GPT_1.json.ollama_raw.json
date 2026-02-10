@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-445",
+  "object": "chat.completion",
+  "created": 1770708573,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let auction;\n  const [alice, bob, charlie] = accounts;\n\n  beforeEach(async () => {\n    // Deploy a new instance of the SecureAuction contract before each test\n    auction = await SecureAuction.new();\n  });\n\n  it(\"should allow the first bid and set the current frontrunner\", async () => {\n    // Alice makes the first bid of 100 wei\n    await auction.bid({ from: alice, value: 100 });\n\n    // Check that Alice is now the current frontrunner\n    const currentFrontrunner = await auction.currentFrontrunner();\n    const currentBid = await auction.currentBid();\n\n    assert.equal(currentFrontrunner, alice, \"Alice should be the current frontrunner\");\n    assert.equal(currentBid, 100, \"Current bid should be 100 wei\");\n  });\n\n  it(\"should allow a higher bid and refund the previous frontrunner\", async () => {\n    // Alice makes the first bid of 100 wei\n    await auction.bid({ from: alice, value: 100 });\n\n    // Bob makes a higher bid of 200 wei\n    await auction.bid({ from: bob, value: 200 });\n\n    // Check that Bob is now the current frontrunner\n    const currentFrontrunner = await auction.currentFrontrunner();\n    const currentBid = await auction.currentBid();\n\n    assert.equal(currentFrontrunner, bob, \"Bob should be the current frontrunner\");\n    assert.equal(currentBid, 200, \"Current bid should be 200 wei\");\n\n    // Check that Alice's refund balance is updated (100 wei)\n    const aliceRefund = await auction.refunds(alice);\n    assert.equal(aliceRefund, 100, \"Alice should have a refund of 100 wei\");\n  });\n\n  it(\"should reject a bid that is not higher than the current bid\", async () => {\n    // Alice makes the first bid of 100 wei\n    await auction.bid({ from: alice, value: 100 });\n\n    // Bob tries to make a bid that is not higher (90 wei)\n    try {\n      await auction.bid({ from: bob, value: 90 });\n      assert.fail(\"Bid should have been rejected\");\n    } catch (error) {\n      // Expected to fail due to require statement\n      assert.isTrue(error.message.includes(\"revert\"));\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 394,
+    "completion_tokens": 558,
+    "total_tokens": 952
+  }
+}

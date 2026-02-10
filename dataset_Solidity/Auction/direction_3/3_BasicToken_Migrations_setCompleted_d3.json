@@ -1,0 +1,1 @@
+{"c_deps": {}, "m_deps": {}, "full_fm": "\ncontract Migrations{\nfunction setCompleted(uint completed) public restricted { last_completed_migration = completed; }\n}", "focal_method": "public  setCompleted(uint completed)", "class_name": "Migrations"}

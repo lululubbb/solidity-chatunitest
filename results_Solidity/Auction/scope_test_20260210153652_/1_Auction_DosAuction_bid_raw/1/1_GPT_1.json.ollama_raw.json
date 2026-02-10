@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-327",
+  "object": "chat.completion",
+  "created": 1770709183,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst DosAuction = artifacts.require(\"DosAuction\");\n\ncontract(\"DosAuction\", (accounts) => {\n  let auctionInstance;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy a new instance of DosAuction before each test\n    auctionInstance = await DosAuction.new();\n  });\n\n  it(\"should allow the first bid with a valid amount\", async () => {\n    // The first bid should succeed since there's no current bid\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: bidAmount });\n\n    // Check that the current bid and frontrunner are set correctly\n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n\n    assert.equal(currentBid.toString(), bidAmount);\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it(\"should allow a higher bid from a different bidder\", async () {\n    // First bidder places a bid\n    const firstBidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: firstBidAmount });\n\n    // Second bidder places a higher bid\n    const secondBidAmount = web3.utils.toWei(\"2\", \"ether\");\n    await auctionInstance.bid({ from: bidder2, value: secondBidAmount });\n\n    // Check that the new bid is recorded and previous bidder is refunded\n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n\n    assert.equal(currentBid.toString(), secondBidAmount);\n    assert.equal(currentFrontrunner, bidder2);\n  });\n\n  it(\"should fail if bid amount is not greater than current bid\", async () => {\n    // First bidder places a bid\n    const firstBidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: firstBidAmount });\n\n    // Second bidder tries to place a lower or equal bid (should fail)\n    const secondBidAmount = web3.utils.toWei(\"0.5\", \"ether\");\n    try {\n      await auctionInstance.bid({ from: bidder2, value: secondBidAmount });\n      assert.fail(\"Bid should have failed due to insufficient amount\");\n    } catch (error) {\n      // Expected to fail\n      assert.include(error.message, \"revert\");\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 382,
+    "completion_tokens": 535,
+    "total_tokens": 917
+  }
+}

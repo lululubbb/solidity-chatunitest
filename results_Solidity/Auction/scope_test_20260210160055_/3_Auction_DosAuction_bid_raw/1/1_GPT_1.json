@@ -1,0 +1,17 @@
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst DosAuction = artifacts.require(\"DosAuction\");\n\ncontract(\"DosAuction\", (accounts) => {\n  let auctionInstance;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    auctionInstance = await DosAuction.new();\n  });\n\n  it(\"should allow first bid with sufficient value\", async () => {\n    // First bid should succeed\n    await auctionInstance.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), web3.utils.toWei(\"1\", \"ether\"));\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it(\"should revert if bid value is not greater than current bid\", async () => {\n    // First bid\n    await auctionInstance.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Second bid with same value should fail\n    try {\n      await auctionInstance.bid({ from: bidder2, value: web3.utils.toWei(\"1\", \"ether\") });\n      assert.fail(\"Should have reverted\");\n    } catch (error) {\n      assert.include(error.message, \"revert\");\n    }\n  });\n\n  it(\"should refund previous frontrunner on successful bid\", async () => {\n    // First bid\n    await auctionInstance.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Second bid should refund bidder1\n    const initialBalance = await web3.eth.getBalance(bidder1);\n    await auctionInstance.bid({ from: bidder2, value: web3.utils.toWei(\"2\", \"ether\") });\n    const finalBalance = await web3.eth.getBalance(bidder1);\n    \n    // bidder1 should have received refund of 1 ether\n    assert.isTrue(BigInt(finalBalance) > BigInt(initialBalance));\n  });\n\n  it(\"should fail to refund if previous frontrunner's fallback function reverts\", async () => {\n    // Deploy a contract that reverts in fallback function\n    const TestRevertingContract = artifacts.require(\"TestRevertingContract\");\n    const revertingContract = await TestRevertingContract.new();\n    \n    // First bid from reverting contract (this will set it as frontrunner)\n    await auctionInstance.bid({ from: revertingContract.address, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Second bid should fail because refund to reverting contract will fail\n    try {\n      await auctionInstance.bid({ from: bidder1, value: web3.utils.toWei(\"2\", \"ether\") });\n      assert.fail(\"Should have reverted due to failed refund\");\n    } catch (error) {\n      assert.include(error.message, \"revert\");\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 463,
+    "completion_tokens": 642,
+    "total_tokens": 1105,
+    "llm_elapsed_time_seconds": 18.61
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "test_success": false,
+  "test_stdout": "> Something went wrong while attempting to connect to the network at http://127.0.0.1:33271/. Check your network configuration.\nCONNECTION ERROR: Couldn't connect to node http://127.0.0.1:33271/.\nTruffle v5.11.5 (core: 5.11.5)\nNode v20.20.0\n",
+  "test_stderr": "",
+  "compile_error": false
+}

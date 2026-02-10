@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-281",
+  "object": "chat.completion",
+  "created": 1770708591,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let auctionInstance;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy a new instance of SecureAuction before each test\n    auctionInstance = await SecureAuction.new();\n  });\n\n  it(\"should allow the first bidder to place a bid\", async () => {\n    // The first bid should succeed since there's no current bid\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: bidAmount });\n\n    // Check that currentBid and currentFrontrunner are updated correctly\n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n\n    assert.equal(currentBid.toString(), bidAmount);\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it(\"should allow a higher bid to replace the current frontrunner\", async () => {\n    // First bidder places a bid\n    const firstBidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: firstBidAmount });\n\n    // Second bidder places a higher bid\n    const secondBidAmount = web3.utils.toWei(\"2\", \"ether\");\n    await auctionInstance.bid({ from: bidder2, value: secondBidAmount });\n\n    // Check that currentBid and currentFrontrunner are updated correctly\n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n\n    assert.equal(currentBid.toString(), secondBidAmount);\n    assert.equal(currentFrontrunner, bidder2);\n\n    // Check that the first bidder's refund is updated\n    const refund = await auctionInstance.refunds(bidder1);\n    assert.equal(refund.toString(), firstBidAmount);\n  });\n\n  it(\"should reject a bid that is not higher than the current bid\", async () => {\n    // First bidder places a bid\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: bidAmount });\n\n    // Second bidder tries to place a lower bid\n    const lowerBidAmount = web3.utils.toWei(\"0.5\", \"ether\");\n    \n    try {\n      await auctionInstance.bid({ from: bidder2, value: lowerBidAmount });\n      assert.fail(\"Should have reverted due to insufficient bid amount\");\n    } catch (error) {\n      // Expected to fail\n      assert.include(error.message, \"revert\");\n    }\n  });\n\n  it(\"should allow withdrawal of refunds\", async () => {\n    // First bidder places a bid\n    const firstBidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: firstBidAmount });\n\n    // Second bidder places a higher bid, triggering refund for first bidder\n    const secondBidAmount = web3.utils.toWei(\"2\", \"ether\");\n    await auctionInstance.bid({ from: bidder2, value: secondBidAmount });\n\n    // Check initial refund balance\n    const initialRefund = await auctionInstance.refunds(bidder1);\n    assert.equal(initialRefund.toString(), firstBidAmount);\n\n    // Withdraw the refund\n    await auctionInstance.withdraw({ from: bidder1 });\n\n    // Check that refund is now zero\n    const finalRefund = await auctionInstance.refunds(bidder1);\n    assert.equal(finalRefund.toString(), \"0\");\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 394,
+    "completion_tokens": 768,
+    "total_tokens": 1162
+  }
+}

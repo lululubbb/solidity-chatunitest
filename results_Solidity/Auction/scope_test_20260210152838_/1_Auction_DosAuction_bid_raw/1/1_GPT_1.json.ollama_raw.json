@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-629",
+  "object": "chat.completion",
+  "created": 1770708694,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst DosAuction = artifacts.require(\"DosAuction\");\n\ncontract(\"DosAuction\", (accounts) => {\n  let dosAuction;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy the contract before each test\n    dosAuction = await DosAuction.new();\n  });\n\n  it(\"should allow the first bid with sufficient value\", async () => {\n    // First bid should succeed with value > 0\n    const initialBid = web3.utils.toWei(\"1\", \"ether\");\n    await dosAuction.bid({ from: bidder1, value: initialBid });\n\n    // Check that currentBid and currentFrontrunner are set correctly\n    const currentBid = await dosAuction.currentBid();\n    const currentFrontrunner = await dosAuction.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), initialBid);\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it(\"should allow a higher bid from a different account\", async () => {\n    // First bid\n    await dosAuction.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Second bid with higher value\n    const higherBid = web3.utils.toWei(\"2\", \"ether\");\n    await dosAuction.bid({ from: bidder2, value: higherBid });\n\n    // Check that the new bid is accepted and previous bidder gets refunded\n    const currentBid = await dosAuction.currentBid();\n    const currentFrontrunner = await dosAuction.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), higherBid);\n    assert.equal(currentFrontrunner, bidder2);\n  });\n\n  it(\"should fail if bid value is not greater than current bid\", async () => {\n    // First bid\n    await dosAuction.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Try to bid with lower value - should fail\n    try {\n      await dosAuction.bid({ from: bidder2, value: web3.utils.toWei(\"0.5\", \"ether\") });\n      assert.fail(\"Bid should have failed\");\n    } catch (error) {\n      // Expected to fail\n      assert.include(error.message, \"revert\");\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 382,
+    "completion_tokens": 499,
+    "total_tokens": 881
+  }
+}

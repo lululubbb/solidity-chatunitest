@@ -1,0 +1,17 @@
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst DosAuction = artifacts.require(\"DosAuction\");\n\ncontract(\"DosAuction\", (accounts) => {\n  let auction;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    auction = await DosAuction.new();\n  });\n\n  it(\"should allow first bid\", async () => {\n    // First bid should succeed\n    await auction.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    const currentBid = await auction.currentBid();\n    const currentFrontrunner = await auction.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), web3.utils.toWei(\"1\", \"ether\"));\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it(\"should allow higher bid\", async () => {\n    // Place initial bid\n    await auction.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Place higher bid\n    await auction.bid({ from: bidder2, value: web3.utils.toWei(\"2\", \"ether\") });\n    \n    const currentBid = await auction.currentBid();\n    const currentFrontrunner = await auction.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), web3.utils.toWei(\"2\", \"ether\"));\n    assert.equal(currentFrontrunner, bidder2);\n  });\n\n  it(\"should fail with lower bid\", async () => {\n    // Place initial bid\n    await auction.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Try to place lower bid - should fail\n    try {\n      await auction.bid({ from: bidder2, value: web3.utils.toWei(\"0.5\", \"ether\") });\n      assert.fail(\"Lower bid should have failed\");\n    } catch (error) {\n      assert.include(error.message, \"revert\");\n    }\n  });\n\n  it(\"should fail with equal bid\", async () => {\n    // Place initial bid\n    await auction.bid({ from: bidder1, value: web3.utils.toWei(\"1\", \"ether\") });\n    \n    // Try to place equal bid - should fail\n    try {\n      await auction.bid({ from: bidder2, value: web3.utils.toWei(\"1\", \"ether\") });\n      assert.fail(\"Equal bid should have failed\");\n    } catch (error) {\n      assert.include(error.message, \"revert\");\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 463,
+    "completion_tokens": 509,
+    "total_tokens": 972,
+    "llm_elapsed_time_seconds": 14.41
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-486",
+  "object": "chat.completion",
+  "created": 1770709035,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let auctionInstance;\n  const [account1, account2, account3] = accounts;\n\n  beforeEach(async () => {\n    // Deploy a new instance of SecureAuction before each test\n    auctionInstance = await SecureAuction.new();\n  });\n\n  it(\"should allow the first bid and set currentFrontrunner and currentBid\", async () => {\n    // First bid should succeed and set initial values\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: account1, value: bidAmount });\n\n    // Check that currentFrontrunner is set to account1\n    const frontrunner = await auctionInstance.currentFrontrunner();\n    assert.equal(frontrunner, account1, \"Current frontrunner should be account1\");\n\n    // Check that currentBid is set to the bid amount\n    const currentBid = await auctionInstance.currentBid();\n    assert.equal(currentBid.toString(), bidAmount, \"Current bid should match bid amount\");\n  });\n\n  it(\"should allow a higher bid and refund the previous frontrunner\", async () => {\n    // First bid by account1\n    const firstBidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: account1, value: firstBidAmount });\n\n    // Second bid by account2 with higher amount\n    const secondBidAmount = web3.utils.toWei(\"2\", \"ether\");\n    await auctionInstance.bid({ from: account2, value: secondBidAmount });\n\n    // Check that account1 is now the frontrunner\n    const frontrunner = await auctionInstance.currentFrontrunner();\n    assert.equal(frontrunner, account2, \"Current frontrunner should be account2\");\n\n    // Check that account2's bid is currentBid\n    const currentBid = await auctionInstance.currentBid();\n    assert.equal(currentBid.toString(), secondBidAmount, \"Current bid should be second bid amount\");\n\n    // Check that account1's refund is set to the first bid amount\n    const refund = await auctionInstance.refunds(account1);\n    assert.equal(refund.toString(), firstBidAmount, \"Account1 should have a refund equal to first bid\");\n  });\n\n  it(\"should reject a bid that is not higher than current bid\", async () => {\n    // First bid by account1\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: account1, value: bidAmount });\n\n    // Try to bid the same amount (should fail)\n    try {\n      await auctionInstance.bid({ from: account2, value: bidAmount });\n      assert.fail(\"Should have rejected bid with same amount\");\n    } catch (error) {\n      // Expected to fail\n      assert.include(error.message, \"revert\", \"Should have reverted due to insufficient bid\");\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 394,
+    "completion_tokens": 632,
+    "total_tokens": 1026
+  }
+}

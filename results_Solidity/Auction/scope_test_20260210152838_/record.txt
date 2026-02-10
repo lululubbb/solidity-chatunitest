@@ -1,0 +1,6 @@
+This is a record of a scope test.
+Result path: /home/chenlu/ChatUniTest_Solidity2/results_Solidity/Auction/scope_test_20260210152838_
+SQL script: "
+        SELECT id FROM method WHERE project_name='Auction';
+    "
+Included methods: ['1', '2', '3']

@@ -1,0 +1,34 @@
+Using network 'test'.
+
+
+Compiling your contracts...
+===========================
+> Everything is up to date, there is nothing to compile.
+
+[0m[0m
+[0m  Contract: DosAuction[0m
+  [31m  1) should allow the first bid with a valid amount[0m
+    > No events were emitted
+  [31m  2) should allow a higher bid to replace the current frontrunner[0m
+    > No events were emitted
+  [32m  ✔[0m[90m should fail if the bid amount is not higher than current bid[0m[31m (493ms)[0m
+  [32m  ✔[0m[90m should refund the previous frontrunner when a new bid is placed[0m[31m (114ms)[0m
+
+
+[92m [0m[32m 2 passing[0m[90m (1s)[0m
+[31m  2 failing[0m
+
+[0m  1) Contract: DosAuction
+       should allow the first bid with a valid amount:
+[0m[31m     TypeError: auctionInstance.currentBid is not a function[0m[90m
+      at Context.<anonymous> (/home/chenlu/ChatUniTest_Solidity2/results_Solidity/Auction/scope_test_20260210152838_/1_Auction_DosAuction_bid_raw/2/temp/DosAuction_1_2_test.js:18:46)
+      at processTicksAndRejections (node:internal/process/task_queues:95:5)
+[0m
+[0m  2) Contract: DosAuction
+       should allow a higher bid to replace the current frontrunner:
+[0m[31m     TypeError: auctionInstance.currentBid is not a function[0m[90m
+      at Context.<anonymous> (/home/chenlu/ChatUniTest_Solidity2/results_Solidity/Auction/scope_test_20260210152838_/1_Auction_DosAuction_bid_raw/2/temp/DosAuction_1_2_test.js:35:46)
+      at processTicksAndRejections (node:internal/process/task_queues:95:5)
+[0m
+
+

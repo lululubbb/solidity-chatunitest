@@ -1,0 +1,17 @@
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let auctionInstance;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy a new instance of SecureAuction before each test\n    auctionInstance = await SecureAuction.new();\n  });\n\n  it(\"should allow the first bid and set the current bid and frontrunner\", async () => {\n    // First bid should succeed and set the current bid and frontrunner\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: bidAmount });\n\n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n\n    // Check that the bid was recorded correctly\n    assert.equal(currentBid.toString(), bidAmount);\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it(\"should allow a higher bid and refund the previous frontrunner\", async () => {\n    // First bid\n    const firstBidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: firstBidAmount });\n\n    // Second bid with higher amount\n    const secondBidAmount = web3.utils.toWei(\"2\", \"ether\");\n    await auctionInstance.bid({ from: bidder2, value: secondBidAmount });\n\n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n    const refund = await auctionInstance.refunds(bidder1);\n\n    // Check that the new bid was recorded and previous bidder is refunded\n    assert.equal(currentBid.toString(), secondBidAmount);\n    assert.equal(currentFrontrunner, bidder2);\n    assert.equal(refund.toString(), firstBidAmount);\n  });\n\n  it(\"should reject a bid that is not higher than the current bid\", async () => {\n    // First bid\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: bidder1, value: bidAmount });\n\n    // Try to bid lower amount\n    const lowerBidAmount = web3.utils.toWei(\"0.5\", \"ether\");\n    \n    // Should revert due to require statement\n    try {\n      await auctionInstance.bid({ from: bidder2, value: lowerBidAmount });\n      assert.fail(\"Bid should have been rejected\");\n    } catch (error) {\n      assert.include(error.message, \"revert\");\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 397,
+    "completion_tokens": 583,
+    "total_tokens": 980,
+    "llm_elapsed_time_seconds": 30.25
+  }
+}

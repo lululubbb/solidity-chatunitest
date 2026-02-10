@@ -1,0 +1,17 @@
+Using network 'test'.
+
+
+Compiling your contracts...
+===========================
+> Everything is up to date, there is nothing to compile.
+
+[0m[0m
+[0m  Contract: SecureAuction[0m
+  [32m  ✔[0m[90m should allow the first bidder to place a bid[0m[31m (116ms)[0m
+  [32m  ✔[0m[90m should allow a higher bid to replace the current frontrunner[0m[31m (165ms)[0m
+  [32m  ✔[0m[90m should reject a bid that is not higher than the current bid[0m[31m (461ms)[0m
+  [32m  ✔[0m[90m should allow the withdraw function to be called[0m[31m (106ms)[0m
+
+
+[92m [0m[32m 4 passing[0m[90m (1s)[0m
+

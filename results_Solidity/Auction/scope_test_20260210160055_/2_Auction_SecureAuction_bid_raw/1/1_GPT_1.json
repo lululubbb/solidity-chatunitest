@@ -1,0 +1,17 @@
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let auctionInstance;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    auctionInstance = await SecureAuction.new();\n  });\n\n  it(\"should allow first bid and set currentBid and currentFrontrunner\", async () => {\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    \n    // First bid should succeed and set the bidder as frontrunner\n    await auctionInstance.bid({ from: bidder1, value: bidAmount });\n    \n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n    \n    assert.equal(currentBid.toString(), bidAmount);\n    assert.equal(currentFrontrunner, bidder1);\n  });\n\n  it(\"should allow second bid with higher amount and refund previous bidder\", async () => {\n    const firstBid = web3.utils.toWei(\"1\", \"ether\");\n    const secondBid = web3.utils.toWei(\"2\", \"ether\");\n    \n    // First bid\n    await auctionInstance.bid({ from: bidder1, value: firstBid });\n    \n    // Second bid should refund previous bidder (bidder1) and update frontrunner\n    await auctionInstance.bid({ from: bidder2, value: secondBid });\n    \n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n    const refund = await auctionInstance.refunds(bidder1);\n    \n    assert.equal(currentBid.toString(), secondBid);\n    assert.equal(currentFrontrunner, bidder2);\n    assert.equal(refund.toString(), firstBid);\n  });\n\n  it(\"should fail if bid amount is not greater than current bid\", async () => {\n    const bidAmount = web3.utils.toWei(\"1\", \"ether\");\n    \n    // First bid\n    await auctionInstance.bid({ from: bidder1, value: bidAmount });\n    \n    // Second bid with same amount should fail\n    try {\n      await auctionInstance.bid({ from: bidder2, value: bidAmount });\n      assert.fail(\"Should have thrown an error\");\n    } catch (error) {\n      assert.include(error.message, \"revert\");\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 381,
+    "completion_tokens": 522,
+    "total_tokens": 903,
+    "llm_elapsed_time_seconds": 16.32
+  }
+}

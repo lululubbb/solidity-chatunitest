@@ -1,0 +1,12 @@
+{
+  "has_code": true,
+  "source_code": "```java\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.BeforeEach;\nimport org.mockito.Mock;\nimport org.mockito.MockitoAnnotations;\nimport java.math.BigInteger;\nimport static org.mockito.Mockito.*;\nimport static org.junit.jupiter.api.Assertions.*;\n\npublic class SecureAuctionTest {\n\n    @Mock\n    private SecureAuction auctionInstance;\n\n    @BeforeEach\n    void setUp() {\n        MockitoAnnotations.openMocks(this);\n    }\n\n    @Test\n    void shouldAllowFirstBidWithValidAmount() throws Exception {\n        // Mock the contract instance\n        when(auctionInstance.currentBid()).thenReturn(BigInteger.ZERO);\n        when(auctionInstance.currentFrontrunner()).thenReturn(\"0x0000000000000000000000000000000",
+  "has_syntactic_error": false,
+  "compile_error": "[Errno 2] No such file or directory: '/home/chenlu/ChatUniTest_Solidity/RWContracts/Auction/contracts'",
+  "runtime_error": "[Errno 2] No such file or directory: '/home/chenlu/ChatUniTest_Solidity/RWContracts/Auction/contracts'",
+  "coverage_html": false,
+  "prompt_tokens": 350,
+  "completion_tokens": 180,
+  "total_tokens": 530,
+  "llm_elapsed_time_seconds": 4.69
+}

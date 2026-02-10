@@ -1,0 +1,14 @@
+{
+  "has_code": true,
+  "source_code": "```java\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.BeforeEach;\nimport org.mockito.Mock;\nimport org.mockito.MockitoAnnotations;\nimport java.math.BigInteger;\nimport static org.mockito.Mockito.*;\nimport static org.junit.jupiter.api.Assertions.*;\n\npublic class SecureAuctionTest {\n\n    @Mock\n    private SecureAuction auctionInstance;\n    \n    private static final String OWNER = \"0x1234567890123456789012345678901234567890\";\n    private static final String BIDDER1 = \"0x1111111111111111111111111111111",
+  "has_syntactic_error": false,
+  "compile_error": "[Errno 2] No such file or directory: '/home/chenlu/ChatUniTest_Solidity/RWContracts/Auction/contracts'",
+  "runtime_error": "[Errno 2] No such file or directory: '/home/chenlu/ChatUniTest_Solidity/RWContracts/Auction/contracts'",
+  "coverage_html": false,
+  "prompt_tokens": 726,
+  "completion_tokens": 129,
+  "total_tokens": 855,
+  "llm_elapsed_time_seconds": 5.58,
+  "repair_elapsed_time_seconds": 5.63,
+  "round_total_time_seconds": 5.63
+}

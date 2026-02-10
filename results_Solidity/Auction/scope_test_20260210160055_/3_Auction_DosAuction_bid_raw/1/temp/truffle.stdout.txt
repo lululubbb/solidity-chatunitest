@@ -1,0 +1,8 @@
+Error: The network id specified in the truffle config (5777) does not match the one returned by the network (1770713300067).  Ensure that both the network and the provider are properly configured.
+    at Object.detectAndSetNetworkId (/home/chenlu/ChatUniTest_Solidity2/results_Solidity/Auction/scope_test_20260210160055_/3_Auction_DosAuction_bid_raw/1/temp/node_modules/truffle/build/webpack:/packages/environment/environment.js:114:1)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at Object.detect (/home/chenlu/ChatUniTest_Solidity2/results_Solidity/Auction/scope_test_20260210160055_/3_Auction_DosAuction_bid_raw/1/temp/node_modules/truffle/build/webpack:/packages/environment/environment.js:24:1)
+    at Object.module.exports [as run] (/home/chenlu/ChatUniTest_Solidity2/results_Solidity/Auction/scope_test_20260210160055_/3_Auction_DosAuction_bid_raw/1/temp/node_modules/truffle/build/webpack:/packages/core/lib/commands/test/run.js:37:1)
+    at runCommand (/home/chenlu/ChatUniTest_Solidity2/results_Solidity/Auction/scope_test_20260210160055_/3_Auction_DosAuction_bid_raw/1/temp/node_modules/truffle/build/webpack:/packages/core/lib/command-utils.js:297:1)
+Truffle v5.11.5 (core: 5.11.5)
+Node v20.20.0

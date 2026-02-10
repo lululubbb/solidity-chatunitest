@@ -1,0 +1,25 @@
+Using network 'test'.
+
+
+Compiling your contracts...
+===========================
+> Everything is up to date, there is nothing to compile.
+
+[0m[0m
+[0m  Contract: SecureAuction[0m
+  [31m  1) should allow a user to withdraw their refund[0m
+    > No events were emitted
+  [32m  ✔[0m[90m should reset refund balance to zero after withdrawal[0m[33m (71ms)[0m
+
+
+[92m [0m[32m 1 passing[0m[90m (849ms)[0m
+[31m  1 failing[0m
+
+[0m  1) Contract: SecureAuction
+       should allow a user to withdraw their refund:
+[0m[31m     Error: VM Exception while processing transaction: revert[0m[90m
+      at Context.<anonymous> (/home/chenlu/ChatUniTest_Solidity2/results_Solidity/Auction/scope_test_20260210152838_/3_Auction_SecureAuction_withdraw_raw/5/temp/SecureAuction_3_5_test.js:22:33)
+      at processTicksAndRejections (node:internal/process/task_queues:95:5)
+[0m
+
+

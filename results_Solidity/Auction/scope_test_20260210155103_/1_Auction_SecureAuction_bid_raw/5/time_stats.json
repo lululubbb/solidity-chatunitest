@@ -1,0 +1,12 @@
+{
+  "process_start_time": 1770710177.2252712,
+  "process_end_time": 1770710438.6989892,
+  "total_elapsed_time_seconds": 261.47,
+  "rounds_time_stats": {
+    "round_1": 19.3,
+    "round_2": 43.88,
+    "round_3": 59.48,
+    "round_4": 59.05,
+    "round_5": 56.81
+  }
+}

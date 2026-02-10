@@ -1,0 +1,16 @@
+The focal method is `{{ focal_method }}` in focal class `{{ class_name }}`, the information is ```{{ information }}```.
+
+You are given a Solidity contract and a focal function. Write a runnable JavaScript/Truffle (Mocha/Chai) test that deploys the contract to a local Ganache network, calls the focal function with appropriate example inputs, and asserts expected behaviors when possible.
+
+Contract and context (repeat for clarity):
+
+```{{ information }}```
+
+Requirements:
+- Output only the test code inside a ```javascript code block.
+- Use Truffle (`artifacts.require`) with Mocha/Chai style tests. Use `artifacts.require("<Contract>")` to get the contract artifact and `contract()`/`it()` for test structure.
+- Deploy the contract using Truffle's `deployed()` or `new` as appropriate and call the focal function.
+- Include comments explaining what each test checks.
+- Keep the test deterministic and minimal.
+
+Return only code inside triple backticks.

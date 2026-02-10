@@ -1,0 +1,1 @@
+{"c_deps": {}, "m_deps": {}, "full_fm": "\ncontract BasicToken{\nfunction balanceOf(address _owner) public view returns (uint) { return balances[_owner]; }\n}", "focal_method": "public uint balanceOf(address _owner)", "class_name": "BasicToken"}

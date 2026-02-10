@@ -1,0 +1,1 @@
+{"focal_method": "bid", "class_name": "SecureAuction", "information": "contract SecureAuction{\nfunction bid() payable external {\n    require(msg.value > currentBid);\n\n    if (currentFrontrunner != 0) {\n      refunds[currentFrontrunner] += currentBid;\n    }\n\n    currentFrontrunner = msg.sender;\n    currentBid         = msg.value;\n  }\nexternal  withdraw()\n}"}

@@ -1,0 +1,19 @@
+dependencies/tree-sitter-java/
+# Node.js 依赖
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Python 缓存/虚拟环境
+__pycache__/
+*.pyc
+venv/
+
+
+# 系统/IDE 配置
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+

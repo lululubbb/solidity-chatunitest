@@ -1,0 +1,6 @@
+{
+  "test_success": true,
+  "test_stdout": "Using network 'test'.\n\n\nCompiling your contracts...\n===========================\n> Everything is up to date, there is nothing to compile.\n\n\u001b[0m\u001b[0m\n\u001b[0m  Contract: SecureAuction\u001b[0m\n  \u001b[32m  ✔\u001b[0m\u001b[90m should allow first bid with valid amount\u001b[0m\u001b[31m (117ms)\u001b[0m\n  \u001b[32m  ✔\u001b[0m\u001b[90m should allow higher bid and refund previous bidder\u001b[0m\u001b[31m (145ms)\u001b[0m\n  \u001b[32m  ✔\u001b[0m\u001b[90m should reject bid with lower amount\u001b[0m\u001b[31m (444ms)\u001b[0m\n  \u001b[32m  ✔\u001b[0m\u001b[90m should allow multiple bids and maintain refund state\u001b[0m\u001b[31m (180ms)\u001b[0m\n\n\n\u001b[92m \u001b[0m\u001b[32m 4 passing\u001b[0m\u001b[90m (1s)\u001b[0m\n\n",
+  "test_stderr": "",
+  "coverage_error": true
+}

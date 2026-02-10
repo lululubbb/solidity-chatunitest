@@ -1,0 +1,17 @@
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let auction;\n  const [alice, bob, charlie] = accounts;\n\n  beforeEach(async () => {\n    // Deploy a new instance of SecureAuction before each test\n    auction = await SecureAuction.new();\n  });\n\n  it(\"should allow the first bid and set the current frontrunner\", async () => {\n    // Alice makes the first bid of 100 wei\n    await auction.bid({ from: alice, value: 100 });\n\n    // Check that Alice is now the frontrunner\n    const currentFrontrunner = await auction.currentFrontrunner();\n    const currentBid = await auction.currentBid();\n\n    assert.equal(currentFrontrunner, alice, \"Alice should be the current frontrunner\");\n    assert.equal(currentBid, 100, \"Current bid should be 100 wei\");\n  });\n\n  it(\"should refund the previous frontrunner when a higher bid is made\", async () => {\n    // Alice makes the first bid of 100 wei\n    await auction.bid({ from: alice, value: 100 });\n\n    // Bob makes a higher bid of 200 wei\n    await auction.bid({ from: bob, value: 200 });\n\n    // Check that Alice's refund is set to 100 wei\n    const aliceRefund = await auction.refunds(alice);\n    assert.equal(aliceRefund, 100, \"Alice should have a refund of 100 wei\");\n\n    // Check that Bob is now the frontrunner with 200 wei bid\n    const currentFrontrunner = await auction.currentFrontrunner();\n    const currentBid = await auction.currentBid();\n    assert.equal(currentFrontrunner, bob, \"Bob should be the current frontrunner\");\n    assert.equal(currentBid, 200, \"Current bid should be 200 wei\");\n  });\n\n  it(\"should reject bids that are not higher than the current bid\", async () => {\n    // Alice makes the first bid of 100 wei\n    await auction.bid({ from: alice, value: 100 });\n\n    // Try to make a bid that is not higher (90 wei)\n    try {\n      await auction.bid({ from: bob, value: 90 });\n      assert.fail(\"Should have rejected the bid\");\n    } catch (error) {\n      assert.include(error.message, \"revert\", \"Should revert on invalid bid\");\n    }\n  });\n\n  it(\"should allow withdrawal of refunds\", async () => {\n    // Alice makes the first bid of 100 wei\n    await auction.bid({ from: alice, value: 100 });\n\n    // Bob makes a higher bid of 200 wei, triggering refund for Alice\n    await auction.bid({ from: bob, value: 200 });\n\n    // Check initial balance of Alice\n    const initialBalance = await web3.eth.getBalance(alice);\n\n    // Withdraw Alice's refund\n    await auction.withdraw({ from: alice });\n\n    // Check that Alice's balance increased by 100 wei (refund)\n    const finalBalance = await web3.eth.getBalance(alice);\n    const balanceDiff = web3.utils.toBN(finalBalance).sub(web3.utils.toBN(initialBalance));\n    assert.equal(balanceDiff.toString(), \"100\", \"Alice should receive her refund of 100 wei\");\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 381,
+    "completion_tokens": 712,
+    "total_tokens": 1093,
+    "llm_elapsed_time_seconds": 10.58
+  }
+}

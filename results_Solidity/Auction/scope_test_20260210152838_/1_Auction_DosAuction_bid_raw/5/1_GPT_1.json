@@ -1,0 +1,17 @@
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst DosAuction = artifacts.require(\"DosAuction\");\n\ncontract(\"DosAuction\", (accounts) => {\n  let auctionInstance;\n  const [account1, account2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy a new instance of DosAuction before each test\n    auctionInstance = await DosAuction.new();\n  });\n\n  it(\"should allow the first bid with sufficient value\", async () => {\n    // First bid should succeed with value greater than 0\n    const bidValue = web3.utils.toWei(\"1\", \"ether\");\n    await auctionInstance.bid({ from: account1, value: bidValue });\n\n    // Check that currentBid and currentFrontrunner are updated correctly\n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n\n    assert.equal(currentBid.toString(), bidValue);\n    assert.equal(currentFrontrunner, account1);\n  });\n\n  it(\"should allow a higher bid from a different account\", async () => {\n    // First bid\n    await auctionInstance.bid({ from: account1, value: web3.utils.toWei(\"1\", \"ether\") });\n\n    // Second bid with higher value from different account\n    const higherBidValue = web3.utils.toWei(\"2\", \"ether\");\n    await auctionInstance.bid({ from: account2, value: higherBidValue });\n\n    // Check that the bid was accepted and values updated\n    const currentBid = await auctionInstance.currentBid();\n    const currentFrontrunner = await auctionInstance.currentFrontrunner();\n\n    assert.equal(currentBid.toString(), higherBidValue);\n    assert.equal(currentFrontrunner, account2);\n  });\n\n  it(\"should fail if bid value is not greater than current bid\", async () => {\n    // First bid\n    await auctionInstance.bid({ from: account1, value: web3.utils.toWei(\"1\", \"ether\") });\n\n    // Try to bid with same or lower value - should fail\n    try {\n      await auctionInstance.bid({ from: account2, value: web3.utils.toWei(\"1\", \"ether\") });\n      assert.fail(\"Bid should have failed due to insufficient value\");\n    } catch (error) {\n      assert.include(error.message, \"revert\");\n    }\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 369,
+    "completion_tokens": 515,
+    "total_tokens": 884,
+    "llm_elapsed_time_seconds": 6.99
+  }
+}

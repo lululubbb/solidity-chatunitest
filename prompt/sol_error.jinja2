@@ -1,0 +1,19 @@
+You are given a failing JavaScript test (ethers.js) that was generated previously and a corresponding Solidity contract. Analyze the runtime or compile error and produce a repaired test or a corrected deployment snippet that fixes the issue. Return only the new test code inside a ```javascript code block.
+
+Context:
+The unit test is:
+```
+{{ unit_test }}
+```
+
+The error message is 
+```
+{{ error_message }}
+```
+
+The source code of the method under test is:
+```
+{{ method_code }}
+```
+
+Return only code inside triple backticks.

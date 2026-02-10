@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-679",
+  "object": "chat.completion",
+  "created": 1770708633,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let secureAuction;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy the contract before each test\n    secureAuction = await SecureAuction.new();\n  });\n\n  it(\"should allow a user to withdraw their refund\", async () => {\n    // First, we need to set up a refund for the bidder\n    // Since we can't directly call the bid function in this test,\n    // we'll simulate the state by directly setting a refund value\n    await secureAuction.refunds(bidder1, { value: web3.utils.toWei('1', 'ether') });\n    \n    // Get initial balance\n    const initialBalance = await web3.eth.getBalance(bidder1);\n    \n    // Call withdraw function\n    await secureAuction.withdraw({ from: bidder1 });\n    \n    // Get final balance\n    const finalBalance = await web3.eth.getBalance(bidder1);\n    \n    // Check that the refund was sent (balance should increase)\n    // Note: This is a simplified check; actual gas costs will affect the exact amount\n    assert.isTrue(BigInt(finalBalance) > BigInt(initialBalance));\n  });\n\n  it(\"should reset refund to zero after withdrawal\", async () => {\n    // Set up a refund\n    await secureAuction.refunds(bidder2, { value: web3.utils.toWei('0.5', 'ether') });\n    \n    // Withdraw the refund\n    await secureAuction.withdraw({ from: bidder2 });\n    \n    // Check that refund is now zero\n    const refundAmount = await secureAuction.refunds(bidder2);\n    assert.equal(refundAmount.toString(), '0');\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 342,
+    "completion_tokens": 389,
+    "total_tokens": 731
+  }
+}

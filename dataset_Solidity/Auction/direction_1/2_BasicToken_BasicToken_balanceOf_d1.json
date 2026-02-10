@@ -1,0 +1,1 @@
+{"focal_method": "balanceOf", "class_name": "BasicToken", "information": "contract BasicToken{\nfunction balanceOf(address _owner) public view returns (uint) { return balances[_owner]; }\npublic  transfer(address _recipient, uint _amount)\n}"}

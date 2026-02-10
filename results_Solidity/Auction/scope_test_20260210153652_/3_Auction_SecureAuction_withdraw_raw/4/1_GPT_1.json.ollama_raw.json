@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-904",
+  "object": "chat.completion",
+  "created": 1770709144,
+  "model": "qwen3-coder:30b-a3b-fp16",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```javascript\nconst SecureAuction = artifacts.require(\"SecureAuction\");\n\ncontract(\"SecureAuction\", (accounts) => {\n  let secureAuction;\n  const [owner, bidder1, bidder2] = accounts;\n\n  beforeEach(async () => {\n    // Deploy the contract before each test\n    secureAuction = await SecureAuction.new();\n  });\n\n  it(\"should allow a user to withdraw their refund\", async () => {\n    // First, we need to set up a refund for the bidder\n    // Since we can't directly call the bid function, we'll simulate a refund by \n    // sending ETH to the contract and then calling withdraw\n    const refundAmount = web3.utils.toWei(\"1\", \"ether\");\n    \n    // Send ETH to the contract to simulate a refund\n    await web3.eth.sendTransaction({\n      from: owner,\n      to: secureAuction.address,\n      value: refundAmount\n    });\n    \n    // Set up a refund for bidder1\n    await secureAuction.setRefund(bidder1, refundAmount, { from: owner });\n    \n    // Get initial balance\n    const initialBalance = await web3.eth.getBalance(bidder1);\n    \n    // Call withdraw function\n    await secureAuction.withdraw({ from: bidder1 });\n    \n    // Check that the refund was sent\n    const finalBalance = await web3.eth.getBalance(bidder1);\n    const balanceDiff = web3.utils.toBN(finalBalance).sub(web3.utils.toBN(initialBalance));\n    \n    // The difference should be approximately equal to the refund amount\n    assert.isTrue(balanceDiff.gt(web3.utils.toBN(refundAmount)));\n  });\n\n  it(\"should not allow withdrawal of zero refund\", async () => {\n    // Call withdraw when there's no refund\n    const initialBalance = await web3.eth.getBalance(bidder1);\n    await secureAuction.withdraw({ from: bidder1 });\n    const finalBalance = await web3.eth.getBalance(bidder1);\n    \n    // Balance should not change since there was no refund\n    assert.equal(initialBalance, finalBalance);\n  });\n});\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 342,
+    "completion_tokens": 445,
+    "total_tokens": 787
+  }
+}
